@@ -40,6 +40,15 @@ wrap up current learning and keep a rolling updated notes for future session
 
 A pattern I noticed was that I would build quickly then have to validate, fix then rework. This was still quicker than building manually or semi manually.
 
+Later I started to bake this into the process updating my agents to self validate when building on local and deployed services.
+
+---
+
+## Pre-planning vs winging it
+
+I exerimenting with being more hands off true vibe coding and I got an AI slop project. The agents would get confused, fight one another and then halucinations would become dead features.
+
+To avoid this, the best approach is to create a solid architecture plan, and a solid desgin before building so the agent have a consistent target to aim towards. I then updated my system prompts to read these files when planning.
 
 ---
 
