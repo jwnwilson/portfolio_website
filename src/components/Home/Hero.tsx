@@ -12,7 +12,7 @@ const Hero = () => (
           Hi, I&apos;m Noel!
         </h1>
         <p className="m-0 text-2xl font-medium leading-snug">
-          I&apos;m an Engineer &amp; Manager that cares too much about technology
+          I&apos;m an Engineer / Manager that cares too much about technology
           and people. I keep my ramblings here.
           <br />( I also like bunnies )
         </p>
