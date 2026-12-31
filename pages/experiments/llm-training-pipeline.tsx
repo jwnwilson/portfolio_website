@@ -27,7 +27,7 @@ const Article = () => {
                     <VideoPlayer url="/public/videos/llm_trainer_demo.mp4" poster="/public/imp_assets/posts/llm_training_pipeline/llm_screen_shot_01.png" light aspectRatio="1280 / 712" size={ImageSize.MEDIUM} playing caption="Training pipeline demo (click to play, with commentary)" />
                     <div className="w-full mt-5">
                         <Text p>
-                            As part of digitising my bunnies <LinkTo href="/experiments/aipet-part-2" className="underline">AI Pet Part 2</LinkTo> series,
+                            As part of digitising my bunnies <LinkTo href="/experiments/aipet-part-2" className="underline">Pet Simulator - Dev Blog 2</LinkTo> series,
                             I was manually training models which requires a lot of waiting. So I accidentally automated the process and after some AI sessions here we are.
                         </Text>
                         <Text p>
@@ -70,13 +70,13 @@ const Article = () => {
                     The cool part of this workflow is I can dynamically select which platform to use for each stage of the training process. If any stage fails, Temporal failure doesn't lose progress; the workflow just re-tries and re-connects to remote compute automatically.
                 </Text>
 
-                <div className="bg-slate-800 dark:bg-slate-200 text-gray-100 dark:text-gray-800 p-4 rounded-lg my-4 overflow-x-auto">
+                <div className="code-panel">
                     <Text p>
                         <strong>Challenge: Waiting For Remote Compute</strong> — Long running tasks in temporal require heartbeats to indicate liveness, I had to ensure my remote training activities were sending these heartbeats back to Temporal.
                         The activities trigger remote training then poll their status and sending heartbeats until completion. 
                     </Text>
                 </div>
-                <div className="bg-slate-800 dark:bg-slate-200 text-gray-100 dark:text-gray-800 p-4 rounded-lg my-4 overflow-x-auto">
+                <div className="code-panel">
                     <Text p>
                         <strong>Challenge: Avoiding duplicates on disconnect</strong> — If temporal fails or the heartbeat deadline is exceeded, it will re-try the activity which could trigger duplicate training runs. To solve this I generate a unique ID for each training run and pass that to the remote platform, then if the same ID is seen again it knows to re-attach to the existing run instead of starting a new one. 
                     </Text>
@@ -107,7 +107,7 @@ const Article = () => {
                     This is simple and has pros like not exhausting DB connections on parallel tasks, but it's not atomic and accidental overwrites are possible, the project will be need to manage this via LLM Service API calls to pool connections and be atomic in future.
                 </Text>
 
-                <div className="bg-slate-800 dark:bg-slate-200 text-gray-100 dark:text-gray-800 p-4 rounded-lg my-4 overflow-x-auto">
+                <div className="code-panel">
                     <Text p>
                         <strong>Model size vs. accuracy</strong> — Getting a model accurate enough for simple bunny tasks while quantizing it down small enough to fit in the Pi's RAM required careful evaluation. I trained multiple variants and ran evals against a fixed benchmark — measuring per-stat accuracy, target-object selection, and action distribution — to find the right trade-off. A model that passes 95% accuracy on the eval suite gets promoted; anything below gets discarded and retrained with adjusted hyperparameters.
                     </Text>
@@ -182,7 +182,7 @@ const Article = () => {
 
                 <div className="clear-both" />
 
-                <div className="bg-slate-800 dark:bg-slate-200 text-gray-100 dark:text-gray-800 p-4 rounded-lg my-4 overflow-x-auto">
+                <div className="code-panel">
                     <Text p>
                         <strong>Training workflow service reliability</strong> — Building a reliable, observable training orchestration service with Temporal meant designing for partial failures, platform timeouts, and cost limits across RunPod, Kaggle, and VastAI. Each platform has different error surfaces: Kaggle returns 500s when the notebook queue is full; RunPod pods can be preempted mid-training; VastAI instances occasionally fail to bootstrap. Temporal's retry semantics absorb most of this, but you still need activity-level error handling to distinguish a retryable network error from a genuine training failure.
                     </Text>

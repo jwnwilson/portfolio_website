@@ -1,107 +1,101 @@
-/**These are necessary imports / components for the page */
-import { ImageSize, TextAlign, ListType } from "../src/shared/enums";
-import { PageLayout, Text, List, Image, LinkTo, Seperator, Slider } from "../src/components";
-import { CURRENT_YEAR } from "../src/constants/appConstants";
+import { EXPERIENCE, INTRO, SKILLS, WHAT_ELSE } from "../BLOG_CONSTANTS/_PROFILE";
+import { PageLayout } from "../src/components";
+import Philosophy from "../src/components/Philosophy";
+import { DEFAULT_ACCENT } from "../src/constants/accents";
 import { iSEO } from "../src/shared/interfaces";
+import { combineClasses } from "../src/utils/utils";
 
-const AboutUs = () => {
-    const PAGE_SEO: iSEO = {
-        title: 'About Me',
-        description: `Hi I am Noel Wilson. This is my portfilio / blog website.`,
-        keywords: 'noel wilson, noel, wilson, python, typescript, blog',
-        author: 'Noel Wilson'
-    }
-    return (
-        <PageLayout PAGE_SEO={PAGE_SEO} home>
-            <section className='container max-w-4xl px-3 md:pb-20 md:pt-10 pt-20'>
-                <a href="https://noel-wilson.co.uk/" target="_blank" rel="noopener noreferrer" className="block md:w-[15%] w-[50%] ">
-                    <img src="/images/headshot.jpg" alt="noel wilson" className="rounded-lg overflow-hidden float-left mr-5" />
-                </a>
-                <div className="text">
-                    <Text title className='mb-5 mt-10 dark:text-sky-400 text-sky-600'>
-                        Hello, I'm Noel!
-                    </Text>
-                    <Text subtitle className='text-xl mb-5'>
-                        I'm an experienced full stack engineer and cloud architect.
-                    </Text>
+const PAGE_SEO: iSEO = {
+  title: "About Me",
+  description: "Hi I am Noel Wilson. This is my portfolio / blog website.",
+  keywords: "noel wilson, noel, wilson, python, typescript, blog",
+  author: "Noel Wilson",
+};
 
-                    <Text p className='text-lg'>
-                        I have been working as an engineer / manager in London for over 15 years, worked end to end on various projects. I've architected systems, built teams, web applications, APIs, event driven systems and data pipelines. I am an expert with technologies like Python, TypeScript, Terraform, Cloud Services and CI/CD platforms.
-                    </Text>
-                </div>
+const HEADING = "m-0 text-[26px] font-bold leading-tight";
 
-                <div className="flex flex-wrap justify-between">
-                    <div className="md:w-auto w-full my-5">
-                        <Text subtitle className='text-3xl font-medium'>
-                            Skills
-                        </Text>
-                        <List type={ListType.disc}>
-                            <li>Agentic Workflows</li>
-                            <li>Proficent with AWS, GCP and Azure</li>
-                            <li>Cloud Architecture Specialist</li>
-                            <li>APIs and event driven Architecture</li>
-                            <li>Team building and Mentoring</li>
-                            <li>Responsive Applications</li>
-                        </List>
-                    </div>
+const Intro = () => (
+  <section className={combineClasses(DEFAULT_ACCENT.band, "dark:text-white")}>
+    <div className="wrap flex flex-wrap items-center gap-x-16 gap-y-8 pb-12 pt-6 lg:pb-[72px] lg:pt-11">
+      <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-5">
+        <h1 className="page-title">Hello, I'm Noel!</h1>
+        <p className="m-0 text-2xl font-medium leading-snug">{INTRO}</p>
+        <p className="m-0 text-[19px]">
+          {EXPERIENCE} I am an expert with technologies like Python, TypeScript, Terraform, Cloud Services and CI/CD
+          platforms.
+        </p>
+      </div>
+      <img
+        src="/images/headshot_1000.jpg"
+        alt="Noel Wilson"
+        className="aspect-square w-full min-w-0 flex-[0_1_400px] rounded-3xl object-cover object-[center_20%]"
+      />
+    </div>
+  </section>
+);
 
-                    <div className="md:w-auto w-full my-5">
-                        <Text subtitle className='text-3xl font-medium'>
-                            Philosophy
-                        </Text>
-                        <List type={ListType.disc}>
-                            <li>Attitude &gt; Aptitude</li>
-                            <li>Flexibility &gt; Correctness</li>
-                            <li>Product &gt; Technology</li>
-                            <li>Automation &gt; Manual Process</li>
-                            <li>Strategic &gt; Tactical</li>
-                        </List>
-                    </div>
+const Skills = () => (
+  <section className="bg-ink text-white">
+    <div className="wrap flex flex-wrap items-baseline gap-x-12 gap-y-5 py-10 lg:py-16">
+      <h2 className={HEADING}>Skills</h2>
+      <ul className="m-0 flex min-w-0 flex-[1_1_480px] list-none flex-wrap gap-2.5 p-0">
+        {SKILLS.map((skill) => (
+          <li key={skill} className="rounded-[10px] bg-grass px-4 py-2 font-medium text-ink">
+            {skill}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
 
-                    <div className="md:w-auto w-full my-5">
-                        <Text subtitle className='text-3xl font-medium'>
-                            Weaknesses
-                        </Text>
-                        <List type={ListType.disc}>
-                            <li style={{ transform: 'translate(0px, 0px) rotate(25deg)', transformOrigin: 'left' }}>CSS</li>
-                            <li>Bad jokes</li>
-                        </List>
-                    </div>
-                </div>
-                <Seperator />
-                <Text subtitle className='text-3xl font-medium'>
-                    What else?
-                </Text>
-                <Text p>
-                    I'm a husband and dad, my son is also called Noel or "Wee Noel" (Suppose that makes me "Big Noel").
-                </Text>
-                <Text p>
-                    I used to have 2 pet bunnies so I like rabbits and you'll see them frequently in my personal projects.
-                </Text>
-                <Text p>
-                    I used to do gymnastics, I still do but now I tend to meet up with my old gym friends and complain about my joints mostly.
-                </Text>
-                <Text p>
-                    Massive board game and DND nerd, happy to host a game night or be a dungeon master for willing victims.
-                </Text>
-                <Text p>
-                    I also love working on technical projects and talking about tech them over a drink so feel free to reach out!
-                </Text>
-                <Seperator />
-                <Text subtitle className='text-3xl font-medium'>
-                    Location
-                </Text>
-                <Text p className='text-lg'>
-                    I'm located in Essex near London and work mostly in London.
-                </Text>
-                <div className="px-4 py-3 dark:bg-slate-800 bg-blue-200 rounded my-5">
-                    <Text p className="!text-lg leading-relaxed mb-0">
-                        If you'd like to contact me please feel free to email me at: <u>jwnwilson@hotmail.co.uk</u>.
-                    </Text>
-                </div>
-            </section>
-        </PageLayout>
-    )
-}
+const Weaknesses = () => (
+  <section className="flex min-w-0 flex-[1_1_240px] flex-col gap-[18px]">
+    <h2 className={HEADING}>Weaknesses</h2>
+    <ul className="m-0 list-disc pl-6 text-[19px]">
+      <li className="w-max origin-left rotate-[25deg]">CSS</li>
+      <li className="pt-3.5">Bad jokes</li>
+    </ul>
+  </section>
+);
 
-export default AboutUs
+const WhatElse = () => (
+  <section className="bg-sky dark:bg-sky-deep">
+    <div className="wrap flex flex-wrap items-end gap-x-16 gap-y-8 py-14 lg:py-[88px]">
+      <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-4 text-[19px]">
+        <h2 className="section-title">What else?</h2>
+        {WHAT_ELSE.map((each) => (
+          <p key={each} className="m-0">
+            {each}
+          </p>
+        ))}
+      </div>
+      <div className="flex min-w-0 flex-[0_1_400px] items-end justify-center gap-5">
+        <img src="/images/game/bunny.webp" alt="A cream bunny" loading="lazy" className="w-1/2 max-w-[190px]" />
+        <img
+          src="/images/game/grey-bunny.webp"
+          alt="A grey bunny"
+          loading="lazy"
+          className="mb-3.5 w-[36%] max-w-[132px] -scale-x-100"
+        />
+      </div>
+    </div>
+  </section>
+);
+
+const AboutMe = () => (
+  <PageLayout PAGE_SEO={PAGE_SEO} home>
+    <Intro />
+    <Skills />
+    <div className="wrap flex flex-wrap gap-x-[72px] gap-y-10 py-14 lg:py-[88px]">
+      <section className="flex min-w-0 flex-[2_1_420px] flex-col gap-[18px]">
+        <h2 className={HEADING}>Philosophy</h2>
+        <Philosophy />
+      </section>
+      <Weaknesses />
+    </div>
+    <WhatElse />
+  </PageLayout>
+);
+
+export default AboutMe;

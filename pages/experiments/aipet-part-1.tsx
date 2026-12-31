@@ -9,7 +9,7 @@ const Article = () => {
     return (
         <PageLayout standard PAGE_SEO={
             {
-                title: "AI Pet - Part 1",
+                title: "Pet Simulator - Dev Blog 1",
                 description: "An AI pet that is fully controlled by AIs / LLMs",
                 keywords: "ai pet, ai, llm",
                 author: "Noel Wilson",
@@ -38,7 +38,7 @@ const Article = () => {
                 <Text p>
                     Agentic AI is a bit of a buzzword at the moment, so this very basic agent is:
                 </Text>
-                <div className="bg-slate-800 dark:bg-slate-200 text-gray-100 dark:text-gray-800 p-4 rounded-lg my-4 overflow-x-auto">
+                <div className="code-panel">
                     <Text p>
                         This "agent" is a system prompt given to an LLM take on a specific role (Being an AI pet). Then the agent logic in my application stores, maintains and sends context to the LLM when we request it to take action. The Agent returns a response that controls the bunny pet's movement and actions. "
                     </Text>
@@ -126,7 +126,7 @@ const Article = () => {
                     {
                         url: "https://noel-wilson.co.uk/experiments/aipet-part-1",
                         identifier: "aipet-part-1",
-                        title: "AI Pet - Part 1",
+                        title: "Pet Simulator - Dev Blog 1",
                     }
                 }></DiscussionEmbed>
             </div>

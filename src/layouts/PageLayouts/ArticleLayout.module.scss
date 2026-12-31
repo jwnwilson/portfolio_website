@@ -1,0 +1,29 @@
+.article_column {
+    width: 100%;
+    min-width: 0;
+    max-width: 768px;
+    margin: 0 auto;
+}
+
+.article_body {
+    @apply overflow-hidden px-6 pt-8 pb-8 text-lg leading-relaxed md:pt-14 md:text-xl md:leading-relaxed;
+
+    // Article files wrap their text in Tailwind's "container"; the column above sets the width instead.
+    > :global(.container) {
+        max-width: none;
+        padding: 0;
+    }
+
+    p {
+        @apply text-lg leading-relaxed md:text-xl md:leading-relaxed;
+    }
+
+    figcaption,
+    p:global(.text-sm) {
+        @apply text-base text-ink-muted dark:text-mist-muted;
+    }
+
+    :global(.code-panel) p {
+        @apply text-lg;
+    }
+}

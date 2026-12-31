@@ -10,7 +10,7 @@ ogImage: /public/imp_assets/posts/llm_training_pipeline/llm_screen_shot_01.png
 
 ## Building a LLM Training Pipeline
 
-This is part of the [AI Pet Part 2](/experiments/aipet-part-2) series. During testing I quickly realised that raspberry pi's are not the best hardware for training LLMs when they started smoking. (Add cmon do something meme) So instead I used them to orchestrate remote training on multiple platforms, that way I could learn how to train LLMs on bare metal add on remote machines where I can select the right hardware for the job.
+This is part of the [Pet Simulator - Dev Blog 2](/experiments/aipet-part-2) series. During testing I quickly realised that raspberry pi's are not the best hardware for training LLMs when they started smoking. (Add cmon do something meme) So instead I used them to orchestrate remote training on multiple platforms, that way I could learn how to train LLMs on bare metal add on remote machines where I can select the right hardware for the job.
 
 I wanted to combine that with logic to load these trained llm weights dynamically so I could use this for my toy project and have a viable pattern for real world usage.
 

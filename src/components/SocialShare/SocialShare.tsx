@@ -1,110 +1,117 @@
-import { BsLinkedin, BsLink45Deg, BsXLg } from "react-icons/bs";
-import { AiFillTwitterCircle, AiFillFacebook } from "react-icons/ai";
+import { MouseEvent, useEffect, useState } from "react";
+import { AiFillFacebook, AiFillTwitterCircle } from "react-icons/ai";
+import { BsFillShareFill, BsLink45Deg, BsLinkedin } from "react-icons/bs";
 import { WEBSITE_URL } from "../../../BLOG_CONSTANTS/_BLOG_SETUP";
-import { combineClasses } from "../../utils/utils";
-import { useEffect, useState } from "react";
 import { GAEvent } from "../../../google";
+import { combineClasses } from "../../utils/utils";
+
+const SHARE_TEXT = "Check out this article!!";
+const POPUP_FEATURES = "width=600,height=500";
+const MESSAGE_DURATION_MS = 2000;
+const ICON_BUTTON = "flex h-11 w-11 items-center justify-center";
+
+const getShareLinks = (pageUrl: string) => {
+  const url = encodeURIComponent(pageUrl);
+  const text = encodeURIComponent(SHARE_TEXT);
+  return [
+    {
+      name: "facebook",
+      href: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+      icon: <AiFillFacebook className="text-[30px]" />,
+    },
+    {
+      name: "twitter",
+      href: `https://twitter.com/share?text=${text}&url=${url}`,
+      icon: <AiFillTwitterCircle className="text-[30px]" />,
+    },
+    {
+      name: "linkedin",
+      href: `https://www.linkedin.com/shareArticle?mini=true&url=${url}&title=${text}`,
+      icon: <BsLinkedin className="text-[25px]" />,
+    },
+  ];
+};
+
+const trackShareEvent = (label: string) =>
+  GAEvent({ action: "share_clicked", event_category: "click", label, value: null });
 
 const SocialShare = () => {
-  const url =
-    typeof window !== "undefined" ? window.location.href : WEBSITE_URL;
-
-  const twitterShare = `http://twitter.com/share?text=Check out this article!! &url=${url}&hashtags=webdevelopment,javacript,javascriptdaily,webdevelopmenttutorial,tutorial`;
-  const facebookShare = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
-  const linkedinShare = `https://www.linkedin.com/shareArticle?mini=true&url=${url}&title=Check out this article!!&source=LinkedIn`;
-
-  const trackShareEvent = (social: string) => {
-    GAEvent({
-      action: "share_clicked",
-      event_category: "click",
-      label: social,
-      value: null,
-    });
-  };
-
-  const copyLink = () => {
-    if (typeof window !== "undefined" && navigator) {
-      navigator.clipboard.writeText(url);
-      setShowCopiedAlert(true);
-    }
-    trackShareEvent("copy_clipboard_clicked");
-  };
-
-  const [showCopiedAlert, setShowCopiedAlert] = useState(false);
+  // Set after loading: the pages are built ahead of time, when the address isn't known.
+  const [pageUrl, setPageUrl] = useState(WEBSITE_URL);
+  const [canUseShareSheet, setCanUseShareSheet] = useState(false);
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
-    if (showCopiedAlert) {
-      setTimeout(() => {
-        setShowCopiedAlert(false);
-      }, 2000);
+    setPageUrl(window.location.href);
+    setCanUseShareSheet(typeof navigator.share === "function");
+  }, []);
+
+  useEffect(() => {
+    if (!message) return;
+    const timer = setTimeout(() => setMessage(""), MESSAGE_DURATION_MS);
+    return () => clearTimeout(timer);
+  }, [message]);
+
+  const openPopup = (event: MouseEvent, name: string, href: string) => {
+    trackShareEvent(`${name}_share_clicked`);
+    // If the browser blocks the popup, the link opens normally instead.
+    if (window.open(href, "popup", POPUP_FEATURES)) event.preventDefault();
+  };
+
+  const copyLink = async () => {
+    trackShareEvent("copy_clipboard_clicked");
+    try {
+      await navigator.clipboard.writeText(pageUrl);
+      setMessage("Link copied");
+    } catch {
+      setMessage("Couldn't copy the link. Copy it from the address bar instead.");
     }
-  }, [showCopiedAlert]);
+  };
+
+  const openShareSheet = async () => {
+    trackShareEvent("native_share_clicked");
+    try {
+      await navigator.share({ text: document.title, url: pageUrl });
+    } catch (error) {
+      const isCancelled = error instanceof DOMException && error.name === "AbortError";
+      if (!isCancelled) setMessage("Couldn't open sharing. Copy the link instead.");
+    }
+  };
 
   return (
     <>
-      <div className="flex flex-wrap items-center">
-        <a
-          className="mr-3"
-          aria-label="facebook-share"
-          href={facebookShare}
-          onClick={() => {
-            window.open(facebookShare, "popup", "width=300,height=500");
-            trackShareEvent("facebook_share_clicked");
-            return false;
-          }}
-          target="popup"
-        >
-          <AiFillFacebook className="text-[30px]" />
-        </a>
-        <a
-          className="mr-3"
-          aria-label="twitter-share"
-          href={twitterShare}
-          onClick={() => {
-            window.open(twitterShare, "popup", "width=600,height=500");
-            trackShareEvent("twitter_share_clicked");
-            return false;
-          }}
-          target="popup"
-        >
-          <AiFillTwitterCircle className="text-[30px]" />
-        </a>
-        <a
-          className="mr-3"
-          aria-label="linkedin-share"
-          href={linkedinShare}
-          onClick={() => {
-            window.open(linkedinShare, "popup", "width=500,height=500");
-            trackShareEvent("linkedin_share_clicked");
-            return false;
-          }}
-          target="popup"
-        >
-          <BsLinkedin className="text-[23px]" />
-        </a>
-        <button
-          className="mr-3"
-          name="copy-link"
-          aria-label="copy-link"
-          onClick={copyLink}
-        >
+      <div className="-ml-2 flex flex-wrap items-center">
+        {getShareLinks(pageUrl).map(({ name, href, icon }) => (
+          <a
+            key={name}
+            href={href}
+            aria-label={`Share on ${name}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={ICON_BUTTON}
+            onClick={(event) => openPopup(event, name, href)}
+          >
+            {icon}
+          </a>
+        ))}
+        <button type="button" aria-label="Copy link" className={ICON_BUTTON} onClick={copyLink}>
           <BsLink45Deg className="text-[30px]" />
         </button>
-      </div>
-      <div
-        className={combineClasses(
-          "bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded fixed flex transition-all right-[10px]",
-          showCopiedAlert
-            ? "md:bottom-10 sm:bottom-[0px] opacity-100"
-            : "-bottom-20 opacity-0"
+        {canUseShareSheet && (
+          <button type="button" aria-label="More ways to share" className={ICON_BUTTON} onClick={openShareSheet}>
+            <BsFillShareFill className="text-[22px]" />
+          </button>
         )}
-        role="alert"
-      >
-        <strong className="font-bold">Link Copied</strong>
-        <span className="pl-5">
-          <BsXLg className="pt-1 text-[18px] cursor-pointer" />
-        </span>
       </div>
+      <p
+        role="status"
+        className={combineClasses(
+          "pointer-events-none fixed bottom-6 right-6 m-0 rounded-xl bg-ink px-5 py-3 text-lg font-semibold text-white ring-1 ring-grass transition-opacity",
+          message ? "opacity-100" : "opacity-0"
+        )}
+      >
+        {message}
+      </p>
     </>
   );
 };

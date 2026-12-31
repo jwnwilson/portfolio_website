@@ -1,17 +1,6 @@
-import classes from './PageLayout.module.scss';
-import { combineClasses, getArticleDetails, transformImagePaths, transformPath } from '../../utils/utils';
-import ArticleHeader from '../../components/ArticleHeader';
+import { ReactNode } from "react";
+import ArticleLayout from "./ArticleLayout";
 
-const StandardLayout = ({ children }: { children: any }) => {
-    const ARTICLE_DETAILS = getArticleDetails();
-    return (
-        <>
-            <article className={combineClasses(classes.article_content, 'pb-[30px] px-3 bg-white dark:bg-slate-800 dark:border-none dark:drop-shadow-lg dark:text-white pt-[80px] md:pt-5 mx-auto font-regular text-lg leading-relaxed')}>
-                <ArticleHeader ARTICLE_DETAILS={ARTICLE_DETAILS} centered showAuthor={false} showTags={false} />
-                {children}
-            </article>
-        </>
-    )
-}
+const StandardLayout = ({ children }: { children: ReactNode }) => <ArticleLayout>{children}</ArticleLayout>;
 
-export default StandardLayout
+export default StandardLayout;

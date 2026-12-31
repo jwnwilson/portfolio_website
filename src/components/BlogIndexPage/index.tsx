@@ -1,86 +1,70 @@
-import ArticleCard from "../../components/ArticleCards/ArticleCard";
-import { SORTED_ARTICLES_BY_DATE } from "../../../BLOG_CONSTANTS/_ARTICLES_LIST";
 import { useRouter } from "next/router";
+import { useEffect, useRef, useState } from "react";
+import { SORTED_ARTICLES_BY_DATE } from "../../../BLOG_CONSTANTS/_ARTICLES_LIST";
 import { PageLayout } from "../../components";
+import { DEFAULT_ACCENT } from "../../constants/accents";
+import { iSEO } from "../../shared/interfaces";
+import { filterArticles, paginateArticles } from "../../utils/articles";
 import { combineClasses } from "../../utils/utils";
-import ReactPaginate from "react-paginate";
-import { useEffect, useState } from "react";
-import { iArticle } from "../../shared/interfaces";
-import { AiFillCaretRight, AiFillCaretLeft } from "react-icons/ai";
+import ArticleLead from "../ArticleTiles/ArticleLead";
+import ArticleTile from "../ArticleTiles/ArticleTile";
+import BlogFilters from "./BlogFilters";
+import Pager from "./Pager";
 
-const BlogIndexPage = ({ articlesPerPage = 6 }: { articlesPerPage?: number }) => {
-  const router = useRouter();
-  const { category, author } = router.query;
-  const categoryArticles = SORTED_ARTICLES_BY_DATE.filter(
-    (each) => each.preview.category === category
-  );
-  const authorArticles = SORTED_ARTICLES_BY_DATE.filter(
-    (each) => each.preview.author.name === author
-  );
+interface IBlogIndexPage {
+  articlesPerPage?: number;
+  PAGE_SEO?: iSEO;
+}
 
-  const [ARTICLES, setARTICLES] = useState(SORTED_ARTICLES_BY_DATE);
+const firstValue = (value?: string | string[]): string | undefined =>
+  Array.isArray(value) ? value[0] : value;
 
-  useEffect(() => {
-    setARTICLES(
-      category
-        ? categoryArticles
-        : author
-        ? authorArticles
-        : SORTED_ARTICLES_BY_DATE
-    );
-  }, [category, author]);
+const BlogIndexPage = ({ articlesPerPage = 12, PAGE_SEO }: IBlogIndexPage) => {
+  const { query } = useRouter();
+  const category = firstValue(query.category);
+  const author = firstValue(query.author);
+  const [search, setSearch] = useState("");
+  const [requestedPage, setRequestedPage] = useState(0);
+  const results = useRef<HTMLDivElement>(null);
 
-  const [currentItems, setCurrentItems] = useState(ARTICLES);
-  const [pageCount, setPageCount] = useState(0);
-  const [itemOffset, setItemOffset] = useState(0);
+  useEffect(() => setRequestedPage(0), [category, author, search]);
 
-  useEffect(() => {
-    const endOffset = itemOffset + articlesPerPage;
-    setCurrentItems(ARTICLES.slice(itemOffset, endOffset));
-    setPageCount(Math.ceil(ARTICLES.length / articlesPerPage));
-  }, [itemOffset, articlesPerPage, ARTICLES]);
+  const articles = filterArticles(SORTED_ARTICLES_BY_DATE, { category, author, search });
+  const { lead, items, page, pageCount } = paginateArticles(articles, {
+    page: requestedPage,
+    perPage: articlesPerPage,
+    hasLead: !search.trim(),
+  });
 
-  const handlePageClick = (event: any) => {
-    const newOffset = (event.selected * articlesPerPage) % ARTICLES.length;
-    setItemOffset(newOffset);
+  const changePage = (nextPage: number) => {
+    setRequestedPage(nextPage);
+    results.current?.scrollIntoView();
   };
 
   return (
-    <PageLayout home>
-      <div
-        className={combineClasses(
-          "container md:pt-0 px-0 md:px-3 pt-20 md:pt-10",
-          category ? "pt-20" : "pt-14"
-        )}
-      >
-        {category || author ? (
-          <h1
-            className="px-2 mb-[30px] text-[45px] font-bold"
-            style={{ textTransform: "capitalize" }}
-          >
-            {category || author}
-            <hr className="mt-[10px]" />
-          </h1>
-        ) : null}
-
-        <div className="flex flex-wrap">
-          {currentItems
-            ? (currentItems as any).map((each: iArticle, i: any) => (
-                <ArticleCard article={each.preview} path={each.path} key={i} />
-              ))
-            : null}
+    <PageLayout home PAGE_SEO={PAGE_SEO}>
+      <div className={combineClasses(DEFAULT_ACCENT.band, "dark:text-white")}>
+        <div className="wrap flex flex-col gap-6 pb-8 pt-5 lg:pt-10">
+          <div className="flex items-end justify-between gap-6">
+            <h1 className="page-title min-w-0 flex-1">{author ? `Posts by ${author}` : "Blog Posts and Experiments"}</h1>
+            <img src="/images/game/bunny.webp" alt="" width={197} height={240} className="h-auto w-[clamp(64px,9vw,124px)]" />
+          </div>
+          <BlogFilters category={category} search={search} onSearch={setSearch} />
         </div>
-
-        <ReactPaginate
-          breakLabel="..."
-          nextLabel={<AiFillCaretRight />}
-          onPageChange={handlePageClick}
-          pageRangeDisplayed={1}
-          pageCount={pageCount}
-          previousLabel={<AiFillCaretLeft />}
-          containerClassName="pagination"
-          activeClassName="active"
-        />
+      </div>
+      <div ref={results} className="wrap flex flex-col gap-12 pb-16 pt-8 lg:pb-[88px] lg:pt-14">
+        {lead && <ArticleLead article={lead} />}
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-x-8 gap-y-11">
+          {items.map((each) => (
+            <ArticleTile article={each} key={each.path} />
+          ))}
+        </div>
+        <p role="status" className={articles.length ? "sr-only" : "m-0 text-[22px]"}>
+          {articles.length
+            ? `${articles.length} posts`
+            : "No posts match that search. Try another word or choose All."}
+        </p>
+        <Pager page={page} pageCount={pageCount} onChange={changePage} />
       </div>
     </PageLayout>
   );

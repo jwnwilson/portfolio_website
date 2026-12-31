@@ -1,4 +1,5 @@
 import { iArticle } from "../src/shared/interfaces";
+import { getPublishedArticles } from "../src/utils/articles";
 
 // Import author profiles, just type the name you have set in _BLOG_SETUP inside the curly brackets
 import { NOEL } from "./_BLOG_SETUP";
@@ -31,7 +32,8 @@ import { NOEL } from "./_BLOG_SETUP";
  */
 
 // clear this article list and add your own
-const ARTICLES_LIST: iArticle[] = [
+// every article, including drafts
+export const ARTICLES_LIST: iArticle[] = [
   // {
   //   path: "/pages/tutorial/how-to-setup-blog.tsx",
   //   preview: {
@@ -265,7 +267,7 @@ const ARTICLES_LIST: iArticle[] = [
     preview: {
       author: NOEL,
       date: "September 01 2025",
-      articleTitle: "AI Pet - Dev Blog 1",
+      articleTitle: "Pet Simulator - Dev Blog 1",
       shortIntro:
         "An experiment with creating an AI pet.",
       tags: "ai, pet, part 1",
@@ -281,7 +283,7 @@ const ARTICLES_LIST: iArticle[] = [
       date: "June 23 2026",
       articleTitle: "Building a LLM Training Pipeline",
       shortIntro:
-        "Remote training across Kaggle, RunPod, VastAI, and Kubernetes — orchestrated with Temporal for the AI pet project.",
+        "Remote training across Kaggle, RunPod, VastAI, and Kubernetes — orchestrated with Temporal for Pet Simulator.",
       tags: "llm, training, pipeline, temporal, kaggle, runpod, kubernetes",
       thumbnail: "/public/imp_assets/posts/llm_training_pipeline/llm_screen_shot_01.png",
       category: "Experiments",
@@ -307,9 +309,9 @@ const ARTICLES_LIST: iArticle[] = [
     preview: {
       author: NOEL,
       date: "June 11 2026",
-      articleTitle: "AI Pet - Dev Blog 2",
+      articleTitle: "Pet Simulator - Dev Blog 2",
       shortIntro:
-        "Self-hosted LLMs, multiplayer, and a Raspberry Pi cluster powering the AI pet game.",
+        "Self-hosted LLMs, multiplayer, and a Raspberry Pi cluster powering Pet Simulator.",
       tags: "ai, pet, part 2, raspberry pi, self-hosted",
       thumbnail: "/public/imp_assets/posts/aipet/screenshot_02.png",
       category: "Experiments",
@@ -349,6 +351,6 @@ const ARTICLES_LIST: iArticle[] = [
   // },
 ];
 
-export const SORTED_ARTICLES_BY_DATE = ARTICLES_LIST.sort((a, b) =>
-  new Date(a.preview.date) > new Date(b.preview.date) ? -1 : 1
-);
+// Articles shown around the site, newest first. An article with no real date
+// (e.g. date: "TBC") is a draft: its page still works, but it isn't listed anywhere.
+export const SORTED_ARTICLES_BY_DATE = getPublishedArticles(ARTICLES_LIST);

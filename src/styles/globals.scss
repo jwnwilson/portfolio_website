@@ -1,10 +1,45 @@
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap");
-
 @import "./utils/mixins";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1192px] px-6;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center rounded-xl px-6 py-2 font-semibold;
+  }
+
+  .btn-primary {
+    @apply bg-ink text-white dark:bg-grass dark:text-ink;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-ink;
+  }
+
+  .page-title {
+    @apply m-0 text-[clamp(38px,5.2vw,72px)] font-extrabold leading-[1.02] tracking-[-0.035em];
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  .section-title {
+    @apply m-0 text-[34px] font-bold leading-[1.08] tracking-tight md:text-5xl;
+  }
+
+  // dark panel for code samples and callouts inside articles
+  .code-panel {
+    @apply my-4 overflow-x-auto rounded-2xl bg-ink p-5 text-white;
+
+    > :last-child {
+      @apply mb-0;
+    }
+  }
+}
 
 
 html,
@@ -13,7 +48,7 @@ body {
   margin: 0;
   width: 100%;
   height: 100%;
-  font-family: "Open Sans", sans-serif;
+  @apply font-sans;
 }
 
 a {
@@ -21,104 +56,31 @@ a {
   text-decoration: none;
 
   &:hover {
-    @apply text-blue-600;
+    text-decoration-thickness: 3px;
   }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  @apply outline outline-[3px] outline-offset-[3px] outline-ink dark:outline-grass;
+}
+
+// ink on ink can't be seen, so dark panels use the green outline in both themes
+.bg-ink :focus-visible,
+.code-panel :focus-visible {
+  @apply outline-grass;
 }
 
 * {
   box-sizing: border-box;
 }
 
-.line-clamp {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-}
-
-.no-scroll {
-  overflow: hidden;
-}
-
-.backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background: #000;
-  -webkit-animation: fadeIn 0.3s forwards;
-  animation: fadeIn 0.3s forwards;
-  z-index: 12;
-}
-
 hr {
   background: none;
   border: none;
   border-top: solid 1px;
-  @apply border-gray-300;
-}
-
-@-webkit-keyframes fadeIn {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0.4;
-  }
-}
-@keyframes fadeIn {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0.4;
-  }
-}
-
-// react pagination
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0px 15px;
-
-  .previous,
-  .next {
-    font-size: 22px;
-    @apply bg-blue-500 p-2 rounded-full text-white;
-    margin: 0px 10px;
-
-    a:hover {
-      @apply text-blue-200;
-    }
-
-    &.disabled {
-      @apply pointer-events-none bg-gray-500;
-    }
-  }
-
-  li {
-    margin: 0px 10px;
-    position: relative;
-
-    &::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      @apply bg-blue-500 rounded-full;
-      position: absolute;
-      bottom: -5px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: none;
-    }
-
-    &.active{
-      &::before {
-        display: block;
-      }
-    }
-  }
+  @apply border-mist-dark dark:border-ink-muted;
 }
 
 #disqus_thread { color-scheme: none; }

@@ -1,4 +1,3 @@
-import { LogoType, NavbarType } from "../src/shared/enums";
 import { IAuthor, iNavSetup, iSEO } from "../src/shared/interfaces";
 import { AiFillGithub, AiFillMail, AiFillLinkedin, AiFillInstagram } from "react-icons/ai";
 
@@ -79,55 +78,24 @@ export const RUPALI: IAuthor = {
 export const WEBSITE_NAME: string = "Noel's Nonsense";
 export const WEBSITE_URL: string = 'https://noel-wilson.co.uk';
 
+export const CONTACT_EMAIL: string = 'jwnwilson@hotmail.co.uk';
+
+/**
+ * Order of the categories on the home page and the blog filters.
+ * A category missing from this list still appears, after these ones.
+ */
+export const CATEGORY_ORDER: string[] = ['Experiments', 'Stories'];
+
 /**
  * This is the main navigation setup.
- * This includes the main navbar and the side drawer.
+ * navLinks are the links at the top of every page: add a page here to put it in the menu.
+ * socials appear at the top and bottom of every page.
  */
 export const PRIMARY_NAV: iNavSetup = {
-    type: NavbarType.DEFAULT,
-    // max logo image height 40px
-    // you can add logo light version if using image
-    // logo: {
-    //     type: LogoType.IMAGE,
-    //     logo: '/images/logo.png',
-    //     logoLight: '/images/logo-light.png'
-    // },
-    logo: {
-        type: LogoType.TEXT,
-        logo: "Noel's Nonsense",
-    },
-    // navLinks are the main navbar links that apper on top of every page
     navLinks: [
         {
-            label: 'Home',
-            path: '/'
-        },
-        {
-            // for categories don't add path and add type: dropdown and pass path empty
             label: 'Blog',
-            type: 'dropdown',
-            path: ''
-        },
-        {
-            label: 'About Me',
-            path: '/about-me'
-        }
-        // {
-        //     label: 'Contact Me',
-        //     path: '/contact-me'
-        // }
-    ],
-    // sideNavLinks are the links which appear when you open the side menu after clicking the burger menu icon.
-    sideNavLinks: [
-        {
-            label: 'Home',
-            path: '/'
-        },
-        {
-            // for categories dont add path and add type: dropdown
-            label: 'Blog',
-            type: 'dropdown',
-            path: ''
+            path: '/blog'
         },
         {
             label: 'About Me',
@@ -136,15 +104,23 @@ export const PRIMARY_NAV: iNavSetup = {
     ],
     socials: [
         {
+            label: 'LinkedIn',
             link: 'https://www.linkedin.com/in/noel-wilson-0a194225/',
             icon: <AiFillLinkedin />
         },
         {
+            label: 'Instagram',
             link: 'https://www.instagram.com/noelwilsonlon/',
             icon: <AiFillInstagram />
         },
         {
-            link: 'mailto:jwnwilson@hotmail.co.uk',
+            label: 'Github',
+            link: 'https://github.com/jwnwilson',
+            icon: <AiFillGithub />
+        },
+        {
+            label: 'Email',
+            link: `mailto:${CONTACT_EMAIL}`,
             icon: <AiFillMail />
         },
     ]

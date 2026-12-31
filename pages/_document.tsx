@@ -9,8 +9,12 @@ class MyDocument extends Document {
     render() {
         return (
             <Html lang="en" translate='no'>
-                <Head />
-                <body className='bg-slate-100 dark:bg-slate-900 transition-all'>
+                <Head>
+                    <link rel="preconnect" href="https://fonts.googleapis.com" />
+                    <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+                    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400..800;1,400..800&display=swap" />
+                </Head>
+                <body className='bg-white text-ink dark:bg-ink-deep dark:text-white'>
                     <Main />
                     <NextScript />
                 </body>

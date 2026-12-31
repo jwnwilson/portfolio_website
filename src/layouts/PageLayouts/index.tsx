@@ -3,6 +3,7 @@ import { NextSeo } from 'next-seo';
 import { DEFAULT_SEO, WEBSITE_URL } from '../../../BLOG_CONSTANTS/_BLOG_SETUP';
 import JsonLd from '../../components/JsonLd';
 import Navbar from '../../components/Navbar';
+import { accentFor } from '../../constants/accents';
 import { iSEO } from '../../shared/interfaces';
 import { buildBlogPostingSchema, buildPersonSchema } from '../../utils/schemas';
 import { CREATE_SEO_CONFIG, getArticleDetails } from '../../utils/utils';
@@ -48,7 +49,7 @@ const PageLayout = ({ children, PAGE_SEO, blogwithsidebar = false, blogcentered 
                     keyId="jsonld-article"
                 />
             )}
-            <Navbar />
+            <Navbar band={accentFor(ARTICLE_DETAILS?.preview.category).band} />
             {
                 blogwithsidebar ? <WithSidebar children={children} ads={ads} /> :
                     blogcentered ? <Centered children={children} /> :
