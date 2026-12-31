@@ -9,10 +9,11 @@ const Hero = () => (
     <div className="wrap flex flex-wrap items-center gap-x-8 gap-y-4 pb-8 pt-2 lg:pb-11 lg:pt-7">
       <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-[18px]">
         <h1 className="m-0 text-[clamp(46px,6.2vw,86px)] font-extrabold leading-none tracking-[-0.035em]">
-          Ramblings of an engineer
+          Hi, I&apos;m Noel!
         </h1>
         <p className="m-0 text-2xl font-medium leading-snug">
-          Who cares too much about people and technology
+          I&apos;m an Engineer &amp; Manager that cares too much about technology
+          and people. I keep my ramblings here.
           <br />( I also like bunnies )
         </p>
         <div className="flex flex-wrap gap-3 pt-2.5">

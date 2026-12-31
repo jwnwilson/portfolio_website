@@ -4,7 +4,7 @@ const Philosophy = () => (
   <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
     {PHILOSOPHY.map(({ better, worse }) => (
       <li key={better} className="flex min-h-[50px] leading-tight text-ink">
-        <span className="flex w-[60%] shrink-0 items-center justify-between rounded-l-[10px] bg-grass px-4 py-1.5 text-[19px] font-semibold">
+        <span className="flex w-1/2 shrink-0 items-center justify-between rounded-l-[10px] bg-grass px-4 py-1.5 text-[19px] font-semibold">
           {better}
           <span>&gt;</span>
         </span>
