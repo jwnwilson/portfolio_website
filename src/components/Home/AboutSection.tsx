@@ -13,7 +13,7 @@ const AboutSection = () => (
             loading="lazy"
             className="h-32 w-32 rounded-3xl object-cover object-[center_15%]"
           />
-          <h2 className="section-title">Hello, I'm Noel!</h2>
+          <h2 className="section-title">A bit about me</h2>
         </div>
         <p className="m-0 text-[21px] font-medium leading-normal">{INTRO}</p>
         <p className="m-0 text-lg leading-relaxed">{EXPERIENCE}</p>
