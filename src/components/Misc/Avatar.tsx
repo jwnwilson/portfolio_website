@@ -3,7 +3,7 @@ import { combineClasses } from "../../utils/utils";
 
 const Avatar = ({ author, className }: { author: IAuthor, className?: string }) => {
   return (
-    <div className={combineClasses(`flex items-center justify-center shadow-xl rounded-full overflow-hidden bg-blue-500 shrink-0`, className)}>
+    <div className={combineClasses(`flex items-center justify-center rounded-full overflow-hidden bg-ink shrink-0`, className)}>
       {author.profilePic ? (
         <img 
           src={author.profilePic} 

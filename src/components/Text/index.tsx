@@ -29,7 +29,7 @@ const Text = ({ children, color, textAlign = TextAlign.NONE, className, title = 
         } else if (subtitle) {
             ui = (
                 <h2
-                    className={combineClasses(`font-semibold text-xl md:text-2xl my-[10px]`, className)}
+                    className={combineClasses(`font-bold text-2xl md:text-[32px] leading-tight tracking-tight mt-8 mb-3`, className)}
                     style={{ color: color, textAlign: textAlign }} id={id}>
                     {children}
                 </h2>

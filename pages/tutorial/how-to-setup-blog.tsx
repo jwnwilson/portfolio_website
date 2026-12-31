@@ -2,7 +2,7 @@
 import { ImageSize, TextAlign, ListType } from "../../src/shared/enums";
 import { PageLayout, Text, List, Image, LinkTo, Seperator, Slider } from "../../src/components";
 import CodeBlock from "../../src/components/CodeBlock";
-import { AuthorSetup, NavbarSetup, NavbarSetupType, NavbarSetup_NAVLINKS, NavbarSetup_Socials } from "../../src/constants/codeBlocks";
+import { AuthorSetup, NavbarSetup, NavbarSetup_NAVLINKS, NavbarSetup_Socials } from "../../src/constants/codeBlocks";
 
 const BlogSetup = () => {
     return (
@@ -68,59 +68,18 @@ const BlogSetup = () => {
                 <CodeBlock code={AuthorSetup} className="my-5" />
                 <Seperator />
                 <Text subtitle className="mt-10">
-                    3.  Setting up Main Navbar and Side Nav.
+                    3.  Setting up Main Navbar.
                 </Text>
                 <Text p >
                     Goto <b>_BLOG_SETUP.tsx</b> file in <b>BLOG_CONSTANTS</b> folder. Here you will see example to setup your navbar. <br />
-                    We have 5 important items to set in navbar setup, <b>type, logo, navLinks, sideNavLinks, socials</b>
+                    We have 2 important items to set in navbar setup, <b>navLinks, socials</b>
                 </Text>
                 <CodeBlock code={NavbarSetup} className="my-5" />
                 <List type={ListType.disc} className="mt-5">
                     <li>
-                        <b>type</b><br />
-                        We have two types, <span className="bg-grey font-black">NavbarType.DEFAULT | NavbarType.CENTERED</span>
-                        <CodeBlock code={NavbarSetupType} className="my-5" />
-                    </li>
-                    <li>
-                        <b>logo</b><br />
-                        You can pass image or text as logo, max logo image height 40px. Save the logo file in {'public -> images'} folder and paste the path as shown below <br />
-                        If the logo is text : <b> type: LogoType.Text</b> <br />
-                        If the logo is image : <b> type: LogoType.IMAGE</b> <br />
-                        <CodeBlock code={
-                            `
-    export const PRIMARY_NAV = {
-        ...
-        logo: {
-            type: LogoType.IMAGE,
-            logo: '/images/logo.png',
-            logoLight: '/images/logoLight.png'
-        }
-        ...
-    }
-    // or
-    export const PRIMARY_NAV = {
-        ...
-        logo: {
-            type: LogoType.TEXT,
-            logo: 'Next Blog',
-        }
-        ...
-    }
-    `
-                        } className="my-5" />
-                    </li>
-                    <li>
                         <b>navLinks</b><br />
                         These are the main nav links. The given code block shows hows to setup primary links for your navbar.
                         <CodeBlock code={NavbarSetup_NAVLINKS} className="my-5" />
-                    </li>
-                    <li>
-                        <b>sideNavLinks</b><br />
-                        These are the links that will be visible on the side menu. please make sure you are following the example format which is same as the above image. <br /><br />
-                        <b>* note: you can see some extra links like <b>Icons and some Demo Article links</b> these are only visible during development or when you run the project locally on your computer.</b>
-                        <br /><br />
-                        These are pages with icons and examples of how to use them. <br />
-                        These pages also include sample blog articles and the smaple components and how to use it. Open the demo article files in your code editor and you can see how many components are used with porper explanations.
                     </li>
                     <li>
                         <b>socials</b><br />

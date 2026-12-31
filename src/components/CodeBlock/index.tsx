@@ -6,7 +6,7 @@ import { Pre } from './style';
 
 const CodeBlock = ({ code, className }: { code: string, className?: string }) => {
     return (
-        <div className={combineClasses("bg-blue-500 p-1 m-2", className)}>
+        <div className={combineClasses("my-4 overflow-hidden rounded-2xl bg-ink p-1", className)}>
             <div className="shadow-lg">
                 <Highlight {...defaultProps} theme={theme} code={code} language="tsx">
                     {({ className, style, tokens, getLineProps, getTokenProps }) => (

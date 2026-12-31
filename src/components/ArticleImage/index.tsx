@@ -21,7 +21,7 @@ const Image = ({ src, caption, size = ImageSize.DEFAULT, alt, className, maxHeig
                     alt={alt} 
                     width="100%" 
                     style={maxHeight ? { maxHeight, objectFit: 'contain' } : undefined}
-                    className={combineClasses('block')} 
+                    className={combineClasses('block rounded-2xl')} 
                 />
             </Zoom>
             {

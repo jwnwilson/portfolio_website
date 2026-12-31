@@ -203,22 +203,8 @@ export const AuthorSetup = `
 export const NavbarSetup = `
     // file --> /BLOG_CONSTANTS/_BLOG_SETUP.tsx
     export const PRIMARY_NAV = {
-        type: NavbarType.DEFAULT,
-        logo: {},
         navLinks: [],
-        sideNavLinks: [],
         socials: [],
-    }
-`;
-
-export const NavbarSetupType = `
-    // file --> /BLOG_CONSTANTS/_BLOG_SETUP.tsx
-    export const PRIMARY_NAV = {
-        type: NavbarType.DEFAULT,
-    }
-    // or
-    export const PRIMARY_NAV = {
-        type: NavbarType.CENTERED,
     }
 `;
 
@@ -230,9 +216,8 @@ export const NavbarSetup_NAVLINKS = `
                 path: '/'
             },
             {
-                //IMP: for categories don't add path and add type: dropdown
                 label: 'Blog',
-                type: 'dropdown'
+                path: '/blog'
             },
             {
                 label: 'About Me',

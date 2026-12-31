@@ -1,49 +1,42 @@
-/**These are necessary imports / components for the page */
-import { PageLayout, Text } from "../src/components";
+import { CONTACT_EMAIL } from "../BLOG_CONSTANTS/_BLOG_SETUP";
+import { PageLayout } from "../src/components";
+import { DEFAULT_ACCENT } from "../src/constants/accents";
 import { iSEO } from "../src/shared/interfaces";
+import { combineClasses } from "../src/utils/utils";
 
-const ContactUs = () => {
-    const PAGE_SEO: iSEO = {
-        title: 'Contact Me',
-        description: 'Get in touch with Noel Wilson, Full Stack Engineer and Cloud Architect based in London.',
-        keywords: 'noel wilson, contact, full stack engineer, cloud architect, london',
-        author: 'Noel Wilson'
-    }
-    return (
-        <PageLayout PAGE_SEO={PAGE_SEO} home>
-            <section className='container px-3 pb-10 md:pt-20 pt-[80px]'>
-                <Text title className="!text-5xl !font-light">
-                    Contact Me
-                </Text>
+const PAGE_SEO: iSEO = {
+  title: "Contact Me",
+  description: "Get in touch with Noel Wilson, Full Stack Engineer and Cloud Architect based in London.",
+  keywords: "noel wilson, contact, full stack engineer, cloud architect, london",
+  author: "Noel Wilson",
+};
 
-                <div className="flex flex-wrap mt-8 justify-between">
-                    <div className="md:w-1/2 w-full md:pl-2">
-                        <Text p className="!text-lg leading-relaxed">
-                            Feel free to reach out if you want to chat about software engineering, leadership, cloud architecture, or just want to say hello.
-                        </Text>
-                    </div>
-                    <div className="md:w-1/3 w-full">
-                        <Text p>
-                            write to me at
-                        </Text>
-                        <Text subtitle className="!font-light md:!text-3xl">
-                            jwnwilson@hotmail.co.uk
-                        </Text>
-                    </div>
-                </div>
-            </section>
+const ContactMe = () => (
+  <PageLayout PAGE_SEO={PAGE_SEO} home>
+    <section className={combineClasses(DEFAULT_ACCENT.band, "dark:text-white")}>
+      <div className="wrap flex flex-col gap-5 pb-12 pt-6 lg:pb-[72px] lg:pt-11">
+        <h1 className="page-title">Contact Me</h1>
+        <p className="m-0 max-w-[32em] text-2xl leading-snug">
+          Feel free to reach out if you want to chat about software engineering, leadership, cloud architecture, or
+          just want to say hello.
+        </p>
+        <p className="m-0 text-xl">
+          write to me at{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold underline">
+            {CONTACT_EMAIL}
+          </a>
+        </p>
+      </div>
+    </section>
+    <section className="wrap flex flex-col gap-5 py-14 lg:py-[88px]">
+      <h2 className="section-title">Work together . . .</h2>
+      <p className="m-0 max-w-[40em] text-xl leading-relaxed">
+        I am an experienced full stack engineer, cloud architect and engineering manager with 15+ years of industry
+        experience. If you have any requirements or just want to connect, feel free to reach out via email or on
+        LinkedIn.
+      </p>
+    </section>
+  </PageLayout>
+);
 
-
-            <section className={"dark:bg-slate-800 bg-blue-100 mt-10 container py-10 md:px-20 px-5"}>
-                <Text subtitle className="md:!text-5xl text-4xl !font-light">
-                    Work together . . .
-                </Text>
-                <Text p className="!text-lg leading-relaxed mt-5 px-1">
-                    I am an experienced full stack engineer, cloud architect and engineering manager with 15+ years of industry experience. If you have any requirements or just want to connect, feel free to reach out via email or on LinkedIn.
-                </Text>
-            </section>
-        </PageLayout>
-    )
-}
-
-export default ContactUs
+export default ContactMe;

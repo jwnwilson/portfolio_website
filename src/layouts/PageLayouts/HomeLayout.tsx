@@ -1,11 +1,7 @@
-const HomeLayout = ({ children }: { children: any }) => {
-    return (
-        <>
-            <div className={"dark:bg-slate-900 dark:text-white bg-slate-100 text-black pb-[20px] md:min-h-screen font-regular text-lg leading-relaxed"}>
-                {children}
-            </div>
-        </>
-    )
-}
+import { ReactNode } from "react";
 
-export default HomeLayout
+const HomeLayout = ({ children }: { children: ReactNode }) => (
+  <main className="min-h-[60vh] break-words text-lg leading-relaxed">{children}</main>
+);
+
+export default HomeLayout;

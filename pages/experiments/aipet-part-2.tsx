@@ -9,8 +9,8 @@ const Article = () => {
     return (
         <PageLayout standard PAGE_SEO={
             {
-                title: "AI Pet Part 2",
-                description: "Building a self-hosted LLM multiplayer AI pet game with a Raspberry Pi cluster",
+                title: "Pet Simulator - Dev Blog 2",
+                description: "Building Pet Simulator, a self-hosted LLM multiplayer game, with a Raspberry Pi cluster",
                 keywords: "ai pet, ai, llm, self-hosted, raspberry pi, babylon.js, multiplayer, temporal, kubernetes",
                 author: "Noel Wilson",
                 ogImage: "/public/imp_assets/posts/aipet/screenshot_02.png"
@@ -62,14 +62,14 @@ const Article = () => {
                     I also know when someone is visiting by bunnies I can hear the raspberry pi CPU cooling activate on my LLM box. &#128513; 🪭🪭🪭
                 </Text>
 
-                <div className="bg-slate-800 dark:bg-slate-200 text-gray-100 dark:text-gray-800 p-4 rounded-lg my-4 overflow-x-auto">
+                <div className="code-panel">
                     <Text p>
                         <strong>Challenge: Hardware voltage issues</strong> — Now we're stressing the hardware, my previous power supply couldn't deliver enough amps across the cluster causing the master node to become unstable. 
                         Raspbery Pis will throttle the CPU if they are underpowered and combined with the volume of Prometheus metrics data flowing through the master node, it couldn't keep up. The cluster periodically became unresponsive and I had to restart it.
                         Better power and moving the monitoring stack off the master and onto worker nodes solved the instability, but diagnosing it took a while since the symptoms looked like OOM (out of memory) errors and software bugs.
                     </Text>
                 </div>
-                 <div className="bg-slate-800 dark:bg-slate-200 text-gray-100 dark:text-gray-800 p-4 rounded-lg my-4 overflow-x-auto">
+                 <div className="code-panel">
                     <Text p>
                         <strong>Challenge:  Resource contention</strong> The game server and LLM inference compete for the same CPU and memory on the cluster if not managed, causing nodes to crash. I added labels to nodes with deployment rules so inference <strong>STRONGLY</strong> prefers the 16GB node and other services avoid using it, also moving monitoring off the master node to avoid overloading it with requests.
                     </Text>
@@ -162,7 +162,7 @@ const Article = () => {
                     Now my training service is up, I can easily try more models, which I'll cover in a follow-up post.
                 </Text>
 
-                <div className="bg-slate-800 dark:bg-slate-200 text-gray-100 dark:text-gray-800 p-4 rounded-lg my-4 overflow-x-auto">
+                <div className="code-panel">
                     <Text p>
                         <strong>Challenge: Hot-swap model loading</strong> — Only two inference pods can fit on the 16GB node in memory at a time. Promoting a new model means spinning up a new pod and shutting down the old one to free the RAM.
                         If the release fails or the new model doesn't load cleanly, the game will not be affected and the failing pod will be terminated.
@@ -196,7 +196,7 @@ const Article = () => {
                     Related Posts
                 </Text>
                 <List type={ListType.disc}>
-                    <li><LinkTo href="/experiments/aipet-part-1" className="underline">AI Pet Part 1</LinkTo> — building an ai pet prototype with Google Gemini</li>
+                    <li><LinkTo href="/experiments/aipet-part-1" className="underline">Pet Simulator - Dev Blog 1</LinkTo> — building an ai pet prototype with Google Gemini</li>
                     <li><LinkTo href="/experiments/llm-training-pipeline" className="underline">Building a LLM Training Pipeline</LinkTo> — remote training across Kaggle, RunPod, VastAI, and Kubernetes with Temporal</li>
                     <li><LinkTo href="/blog/ai-solo-dev" className="underline">Building a Complete Project Using AI as a Solo Dev</LinkTo> — how to ship fast without sacrificing quality</li>
                 </List>
@@ -205,7 +205,7 @@ const Article = () => {
                     {
                         url: "https://noel-wilson.co.uk/experiments/aipet-part-2",
                         identifier: "aipet-part-2",
-                        title: "AI Pet Part 2",
+                        title: "Pet Simulator - Dev Blog 2",
                     }
                 }></DiscussionEmbed>
             </div>

@@ -1,0 +1,17 @@
+// Two identical hops: switching between them restarts the animation on every click.
+@keyframes hopA {
+    0%, 100% { transform: none; }
+    40% { transform: translateY(-16%); }
+}
+
+@keyframes hopB {
+    0%, 100% { transform: none; }
+    40% { transform: translateY(-16.1%); }
+}
+
+.hop_a { animation: hopA 0.42s ease-out; }
+.hop_b { animation: hopB 0.42s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+    .hop_a, .hop_b { animation: none; }
+}

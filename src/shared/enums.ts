@@ -11,22 +11,12 @@ export enum ImageSize {
   XS = 'xs'
 }
 
-export enum NavbarType {
-  DEFAULT = "default",
-  CENTERED = "centered",
-}
-
 export enum TextAlign {
   LEFT = "left",
   RIGHT = "right",
   CENTER = "center",
   JUSTIFY = "justify",
   NONE = "unset"
-}
-
-export enum LogoType {
-  TEXT = "text",
-  IMAGE = "image",
 }
 
 export enum ListType {
