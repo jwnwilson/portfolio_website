@@ -1,8 +1,11 @@
 import { useRouter } from "next/router";
-import { ARTICLES_LIST } from "../../BLOG_CONSTANTS/_ARTICLES_LIST";
+import { ARTICLES_LIST, SORTED_ARTICLES_BY_DATE } from "../../BLOG_CONSTANTS/_ARTICLES_LIST";
 import { iArticle, iSEO } from "../shared/interfaces";
 import { WEBSITE_NAME, WEBSITE_URL } from "../../BLOG_CONSTANTS/_BLOG_SETUP";
 import { MOCK_ARTICLES_LIST } from "../constants/mocks";
+import { isHiddenFromSearch, toPagePath } from "./seo";
+
+const PUBLISHED_PATHS = SORTED_ARTICLES_BY_DATE.map((each) => each.path);
 
 // env
 const env = process.env.NODE_ENV;
@@ -67,9 +70,9 @@ export const CREATE_SEO_CONFIG = (PAGE_SEO: iSEO) => {
       ? window.location.origin
       : "";
   const LOCAL_URL = IS_DEV_MODE ? origin : WEBSITE_URL ? WEBSITE_URL : origin;
-  const LOCAL_PATH = ARTICLE_DETAILS
-    ? transformPath(ARTICLE_DETAILS.path)
-    : router.asPath;
+  const LOCAL_PATH = toPagePath(
+    ARTICLE_DETAILS ? transformPath(ARTICLE_DETAILS.path) : router.asPath
+  );
 
   const meta_description =
     ARTICLE_DETAILS?.preview?.shortIntro || PAGE_SEO.description;
@@ -107,6 +110,7 @@ export const CREATE_SEO_CONFIG = (PAGE_SEO: iSEO) => {
     title: title,
     description: meta_description,
     canonical: ogUrl,
+    noindex: isHiddenFromSearch(router.pathname, PUBLISHED_PATHS),
     additionalMetaTags: [
       {
         property: "keywords",
@@ -125,8 +129,6 @@ export const CREATE_SEO_CONFIG = (PAGE_SEO: iSEO) => {
       images: [
         {
           url: ogImage,
-          width: 500,
-          height: 500,
           alt: title,
         },
       ],

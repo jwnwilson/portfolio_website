@@ -133,5 +133,5 @@ export const DEFAULT_SEO: iSEO = {
     url: WEBSITE_URL,
     author: `${NOEL.name}`,
     twitterHandle: '',
-    ogImage: '/public/images/anime_headshot_seo.jpg'
+    ogImage: '/public/images/share.jpg'
 }
