@@ -1,6 +1,8 @@
-// Publishes infra/cloudfront/redirectWww.js and connects it to the site's CloudFront distribution.
+// Publishes infra/cloudfront/redirectWww.js, then connects it and the site's settings to CloudFront.
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
+import { applySiteSettings, listOf, mapBehaviours } from "./siteSettings.mjs";
 
 const FUNCTION_NAME = "redirect-www";
 const FUNCTION_FILE = fileURLToPath(new URL("../infra/cloudfront/redirectWww.js", import.meta.url));
@@ -8,8 +10,6 @@ const FUNCTION_CONFIG = { Comment: "Sends www to the main address", Runtime: "cl
 const VIEWER_REQUEST = "viewer-request";
 const MAIN_HOST = "noel-wilson.co.uk";
 const TEST_PATH = "/blog/";
-
-const listOf = (items) => ({ Quantity: items.length, Items: items });
 
 /** Returns the behaviour with the function connected, or throws if something else is in its place. */
 const connectToBehaviour = (behaviour, functionArn) => {
@@ -28,16 +28,8 @@ const connectToBehaviour = (behaviour, functionArn) => {
   );
 };
 
-export const connectFunction = (config, functionArn) => {
-  const others = config.CacheBehaviors?.Items ?? [];
-  return {
-    ...config,
-    DefaultCacheBehavior: connectToBehaviour(config.DefaultCacheBehavior, functionArn),
-    ...(others.length > 0 && {
-      CacheBehaviors: listOf(others.map((each) => connectToBehaviour(each, functionArn))),
-    }),
-  };
-};
+export const connectFunction = (config, functionArn) =>
+  mapBehaviours(config, (behaviour) => connectToBehaviour(behaviour, functionArn));
 
 const findDraftETag = (aws) => {
   try {
@@ -98,7 +90,7 @@ const checkDraft = (aws, etag) => {
   }
 };
 
-export const deployWwwRedirect = ({ aws, distributionId }) => {
+export const deployCloudFront = ({ aws, distributionId }) => {
   if (!distributionId) throw new Error("DISTRIBUTION_ID is not set");
   const readDistribution = () => aws("get-distribution-config", { id: distributionId });
 
@@ -111,12 +103,12 @@ export const deployWwwRedirect = ({ aws, distributionId }) => {
   const functionArn = published.FunctionSummary.FunctionMetadata.FunctionARN;
 
   const { ETag, DistributionConfig } = readDistribution();
-  const connectedConfig = connectFunction(DistributionConfig, functionArn);
-  if (JSON.stringify(connectedConfig) === JSON.stringify(DistributionConfig)) return;
+  const newConfig = connectFunction(applySiteSettings(DistributionConfig), functionArn);
+  if (isDeepStrictEqual(newConfig, DistributionConfig)) return;
   aws("update-distribution", {
     id: distributionId,
     "if-match": ETag,
-    "distribution-config": connectedConfig,
+    "distribution-config": newConfig,
   });
 };
 
@@ -131,6 +123,6 @@ const runAws = (command, options) => {
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  deployWwwRedirect({ aws: runAws, distributionId: process.env.DISTRIBUTION_ID });
-  process.stdout.write(`${FUNCTION_NAME} is published and connected\n`);
+  deployCloudFront({ aws: runAws, distributionId: process.env.DISTRIBUTION_ID });
+  process.stdout.write("CloudFront is up to date\n");
 }
