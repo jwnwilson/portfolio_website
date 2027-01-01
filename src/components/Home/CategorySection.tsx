@@ -20,20 +20,23 @@ const LIGHT_LOOK = {
 };
 type ILook = typeof DARK_LOOK;
 
-const LeadArticle = ({ article: { path, preview }, look }: { article: iArticle; look: ILook }) => (
-  <article className="flex min-w-0 flex-[1_1_460px] flex-col gap-[18px]">
-    <ArticleThumbnail isLead article={preview} className="aspect-video rounded-2xl" />
-    <div>
-      <h3 className={combineClasses(look.link, "m-0 mb-2 text-[28px] font-bold leading-tight tracking-tight md:text-[32px]")}>
-        <LinkTo href={path} className="hover:underline">
-          {preview.articleTitle}
-        </LinkTo>
-      </h3>
-      <p className="m-0 mb-1 text-xl leading-normal">{preview.shortIntro}</p>
-      <p className={combineClasses(look.muted, "m-0 text-base")}>{preview.date}</p>
-    </div>
-  </article>
-);
+const LeadArticle = ({ article, look }: { article: iArticle; look: ILook }) => {
+  const { path, preview } = article;
+  return (
+    <article className="flex min-w-0 flex-[1_1_460px] flex-col gap-[18px]">
+      <ArticleThumbnail isLead article={article} className="aspect-video rounded-2xl" />
+      <div>
+        <h3 className={combineClasses(look.link, "m-0 mb-2 text-[28px] font-bold leading-tight tracking-tight md:text-[32px]")}>
+          <LinkTo href={path} className="hover:underline">
+            {preview.articleTitle}
+          </LinkTo>
+        </h3>
+        <p className="m-0 mb-1 text-xl leading-normal">{preview.shortIntro}</p>
+        <p className={combineClasses(look.muted, "m-0 text-base")}>{preview.date}</p>
+      </div>
+    </article>
+  );
+};
 
 const LatestArticle = ({ article: { path, preview }, look }: { article: iArticle; look: ILook }) => (
   <article>

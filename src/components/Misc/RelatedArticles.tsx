@@ -17,12 +17,12 @@ const RelatedArticles = ({ article }: { article: iArticle }) => {
           More {article.preview.category?.toLowerCase()}
         </h2>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-8">
-          {related.map(({ path, preview }) => (
-            <article key={path} className="flex min-w-0 flex-col gap-3.5">
-              <ArticleThumbnail article={preview} className="aspect-[16/10] rounded-[14px]" />
+          {related.map((each) => (
+            <article key={each.path} className="flex min-w-0 flex-col gap-3.5">
+              <ArticleThumbnail article={each} className="aspect-[16/10] rounded-[14px]" />
               <h3 className="m-0 text-2xl font-bold leading-tight">
-                <LinkTo href={path} className="hover:underline">
-                  {preview.articleTitle}
+                <LinkTo href={each.path} className="hover:underline">
+                  {each.preview.articleTitle}
                 </LinkTo>
               </h3>
             </article>
