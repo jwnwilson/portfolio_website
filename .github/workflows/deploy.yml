@@ -30,3 +30,7 @@ jobs:
       - name: Invalidate CloudFront cache
         run: |
           aws cloudfront create-invalidation --distribution-id ${{ vars.DISTRIBUTION_ID }} --paths '/*'
+      - name: Publish the www redirect to CloudFront
+        run: node scripts/deployWwwRedirect.mjs
+        env:
+          DISTRIBUTION_ID: ${{ vars.DISTRIBUTION_ID }}
