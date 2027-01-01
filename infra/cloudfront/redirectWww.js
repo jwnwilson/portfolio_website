@@ -1,6 +1,6 @@
 // CloudFront function (runtime cloudfront-js-2.0, event type: viewer request).
 // Sends www.noel-wilson.co.uk to the same page on noel-wilson.co.uk.
-// Each deploy publishes it with scripts/deployWwwRedirect.mjs, so don't edit it in the AWS console.
+// Each deploy publishes it with scripts/deployCloudFront.mjs, so don't edit it in the AWS console.
 const WWW_HOST = 'www.noel-wilson.co.uk';
 const MAIN_URL = 'https://noel-wilson.co.uk';
 

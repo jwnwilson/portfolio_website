@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { connectFunction, deployWwwRedirect } from "../scripts/deployWwwRedirect.mjs";
+import { connectFunction, deployCloudFront } from "../scripts/deployCloudFront.mjs";
+import { applySiteSettings } from "../scripts/siteSettings.mjs";
 
 const ARN = "arn:aws:cloudfront::123456789012:function/redirect-www";
 const OTHER_ARN = "arn:aws:cloudfront::123456789012:function/something-else";
@@ -79,30 +80,32 @@ const makeAws = ({ isNew = false, config = makeConfig(), wwwOutput = REDIRECT } 
 
 test("creates, tests, publishes and connects a new function in that order", () => {
   const { aws, commands, calls } = makeAws({ isNew: true });
-  deployWwwRedirect({ aws, distributionId: "DIST" });
+  deployCloudFront({ aws, distributionId: "DIST" });
   assert.deepEqual(commands(), [
     "get-distribution-config", "describe-function", "create-function", "test-function", "test-function",
     "publish-function", "get-distribution-config", "update-distribution",
   ]);
-  assert.equal(calls.at(-1)[1]["if-match"], "dist");
+  const update = calls.at(-1)[1];
+  assert.equal(update["if-match"], "dist");
+  assert.deepEqual(update["distribution-config"], connectFunction(applySiteSettings(makeConfig()), ARN));
 });
 
-test("leaves the distribution alone when it is already connected", () => {
-  const { aws, commands } = makeAws({ config: makeConfig(connected(ARN)) });
-  deployWwwRedirect({ aws, distributionId: "DIST" });
+test("leaves the distribution alone when it is already set up", () => {
+  const { aws, commands } = makeAws({ config: applySiteSettings(makeConfig(connected(ARN))) });
+  deployCloudFront({ aws, distributionId: "DIST" });
   assert.ok(commands().includes("update-function"));
   assert.ok(!commands().includes("update-distribution"));
 });
 
 test("never publishes a function that fails its test", () => {
   const { aws, commands } = makeAws({ wwwOutput: { request: {} } });
-  assert.throws(() => deployWwwRedirect({ aws, distributionId: "DIST" }), /www/);
+  assert.throws(() => deployCloudFront({ aws, distributionId: "DIST" }), /www/);
   assert.ok(!commands().includes("publish-function"));
 });
 
 test("changes nothing when another function is already connected", () => {
   const { aws, commands } = makeAws({ config: makeConfig(connected(OTHER_ARN)) });
-  assert.throws(() => deployWwwRedirect({ aws, distributionId: "DIST" }), /something-else/);
+  assert.throws(() => deployCloudFront({ aws, distributionId: "DIST" }), /something-else/);
   assert.deepEqual(commands(), ["get-distribution-config"]);
 });
 
@@ -111,9 +114,9 @@ test("reports AWS errors other than a missing function", () => {
     if (command === "get-distribution-config") return { ETag: "dist", DistributionConfig: makeConfig() };
     throw new Error("AccessDenied");
   };
-  assert.throws(() => deployWwwRedirect({ aws, distributionId: "DIST" }), /AccessDenied/);
+  assert.throws(() => deployCloudFront({ aws, distributionId: "DIST" }), /AccessDenied/);
 });
 
 test("needs a distribution id", () => {
-  assert.throws(() => deployWwwRedirect({ aws: () => ({}), distributionId: "" }), /DISTRIBUTION_ID/);
+  assert.throws(() => deployCloudFront({ aws: () => ({}), distributionId: "" }), /DISTRIBUTION_ID/);
 });
