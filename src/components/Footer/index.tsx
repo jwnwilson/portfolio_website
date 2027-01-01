@@ -37,6 +37,9 @@ const Footer = () => (
           <p className="m-0 py-2">
             Copyright © {CURRENT_YEAR} {WEBSITE_NAME}
           </p>
+          <LinkTo href="/contact-me" className="py-2 underline">
+            Contact Me
+          </LinkTo>
           <LinkTo href="/privacy-policy" className="py-2 underline">
             Privacy Policy
           </LinkTo>

@@ -12,8 +12,7 @@ const Article = () => {
                 title: "Building a Complete Project Using AI as a Solo Dev",
                 description: "How to ship ambitious solo projects fast without sacrificing code quality — test-first, AI-assisted review, small PRs, and automated CI gates",
                 keywords: "ai, solo dev, software engineering, claude, code quality, tdd, ci, productivity",
-                author: "Noel Wilson",
-                ogImage: "/public/imp_assets/posts/aipet/aipet_part2.png"
+                author: "Noel Wilson"
             }
         }>
             <div className='container max-w-4xl px-3 pb-[20px]'>

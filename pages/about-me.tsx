@@ -6,8 +6,8 @@ import { iSEO } from "../src/shared/interfaces";
 import { combineClasses } from "../src/utils/utils";
 
 const PAGE_SEO: iSEO = {
-  title: "About Me",
-  description: "Hi I am Noel Wilson. This is my portfolio / blog website.",
+  title: "About Noel Wilson, Engineer / Manager",
+  description: "I'm Noel Wilson, an engineering manager, full stack engineer and cloud architect working in London, with over 15 years of experience. I also like bunnies.",
   keywords: "noel wilson, noel, wilson, python, typescript, blog",
   author: "Noel Wilson",
 };
@@ -28,7 +28,7 @@ const Intro = () => (
       <img
         src="/images/headshot_1000.jpg"
         alt="Noel Wilson"
-        className="aspect-square w-full min-w-0 flex-[0_1_400px] rounded-3xl object-cover object-[center_20%]"
+        className="aspect-square w-full min-w-0 flex-[0_1_260px] rounded-3xl object-cover object-[center_20%]"
       />
     </div>
   </section>

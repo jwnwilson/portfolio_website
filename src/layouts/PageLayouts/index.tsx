@@ -6,6 +6,7 @@ import Navbar from '../../components/Navbar';
 import { accentFor } from '../../constants/accents';
 import { iSEO } from '../../shared/interfaces';
 import { buildBlogPostingSchema, buildPersonSchema } from '../../utils/schemas';
+import { toPagePath } from '../../utils/seo';
 import { CREATE_SEO_CONFIG, getArticleDetails } from '../../utils/utils';
 import Centered from './BlogCentered';
 import WithSidebar from './BlogWithSidebar';
@@ -26,7 +27,7 @@ const PageLayout = ({ children, PAGE_SEO, blogwithsidebar = false, blogcentered 
     const router = useRouter();
     const ARTICLE_DETAILS = getArticleDetails();
     const isHomePage = router.asPath === '/';
-    const pageUrl = `${WEBSITE_URL}${router.asPath}`;
+    const pageUrl = `${WEBSITE_URL}${toPagePath(router.asPath)}`;
 
     let SEO_CONFIG = {};
     if (ARTICLE_DETAILS && ARTICLE_DETAILS.seo) {
